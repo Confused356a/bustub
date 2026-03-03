@@ -247,3 +247,12 @@ docs/dev
 
 # LLM Stuff
 .aider*
+<<<<<<< HEAD
+src/buffer/lru_k_replacer.cpp
+src/include/buffer/lru_k_replacer.h
+test/buffer/lru_k_replacer_test.cpp
+src/buffer/lru_k_replacer.cpp
+src/include/buffer/lru_k_replacer.h
+test/buffer/lru_k_replacer_test.cpp
+=======
+>>>>>>> fdfc055fec5125da2c9900c7b73cbaf2a082bb75

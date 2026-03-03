@@ -1,3 +1,5 @@
+<<<<<<< HEAD
+=======
 //===----------------------------------------------------------------------===//
 //
 //                         BusTub
@@ -10,6 +12,7 @@
 //
 //===----------------------------------------------------------------------===//
 
+>>>>>>> fdfc055fec5125da2c9900c7b73cbaf2a082bb75
 /**
  * lru_k_replacer_test.cpp
  */
@@ -28,7 +31,11 @@
 
 namespace bustub {
 
+<<<<<<< HEAD
+TEST(LRUKReplacerTest, SampleTest) {
+=======
 TEST(LRUKReplacerTest, DISABLED_SampleTest) {
+>>>>>>> fdfc055fec5125da2c9900c7b73cbaf2a082bb75
   // Note that comparison with `std::nullopt` always results in `false`, and if the optional type actually does contain
   // a value, the comparison will compare the inner value.
   // See: https://devblogs.microsoft.com/oldnewthing/20211004-00/?p=105754
@@ -80,7 +87,11 @@ TEST(LRUKReplacerTest, DISABLED_SampleTest) {
   ASSERT_EQ(3, lru_replacer.Evict());
   ASSERT_EQ(3, lru_replacer.Size());
 
+<<<<<<< HEAD
+  // Set 6 to be evictable. 6 Should be evicted next since it has the maximum backward k-distance.
+=======
   // Set 6 to be evictable. 6 should be evicted next since it has the maximum backward k-distance.
+>>>>>>> fdfc055fec5125da2c9900c7b73cbaf2a082bb75
   lru_replacer.SetEvictable(6, true);
   ASSERT_EQ(4, lru_replacer.Size());
   ASSERT_EQ(6, lru_replacer.Evict());
@@ -126,9 +137,65 @@ TEST(LRUKReplacerTest, DISABLED_SampleTest) {
   ASSERT_EQ(false, frame.has_value());
   ASSERT_EQ(0, lru_replacer.Size());
 
+<<<<<<< HEAD
+  // Make sure that setting a non-existent frame as evictable or non-evictable doesn't do something strange.
+=======
   // Make sure that setting a nonexistent frame as evictable or non-evictable doesn't do something strange.
+>>>>>>> fdfc055fec5125da2c9900c7b73cbaf2a082bb75
   lru_replacer.SetEvictable(6, false);
   lru_replacer.SetEvictable(6, true);
 }
 
+<<<<<<< HEAD
+TEST(LRUKReplacerTest, EvictTest) {
+  LRUKReplacer lru_replacer(10, 3);
+  lru_replacer.RecordAccess(1);
+  lru_replacer.RecordAccess(2);
+  lru_replacer.RecordAccess(3);
+  lru_replacer.RecordAccess(4);
+  lru_replacer.RecordAccess(1);
+  lru_replacer.RecordAccess(2);
+  lru_replacer.RecordAccess(3);
+  lru_replacer.RecordAccess(1);
+  lru_replacer.RecordAccess(2);
+  lru_replacer.SetEvictable(1, true);
+  lru_replacer.SetEvictable(2, true);
+  lru_replacer.SetEvictable(3, true);
+  lru_replacer.SetEvictable(4, true);
+  ASSERT_EQ(3, lru_replacer.Evict());
+}
+
+TEST(LRUKReplacerTest, SecondSimpleTest) {
+  LRUKReplacer lru_replacer(7, 3);
+
+  // [4, 3, 2, 1]
+  lru_replacer.RecordAccess(1);
+  lru_replacer.RecordAccess(2);
+  // 3的最早访问时间
+  lru_replacer.RecordAccess(3);
+  // 4的最早访问时间
+  lru_replacer.RecordAccess(4);
+  // [4, 1, 2, 3]
+  lru_replacer.RecordAccess(1);
+  lru_replacer.RecordAccess(2);
+  lru_replacer.RecordAccess(3);
+  // [4, 3, 1, 2]
+  lru_replacer.RecordAccess(1);
+  lru_replacer.RecordAccess(2);
+  // 把1，2，3，4都标记为Evictable
+  lru_replacer.SetEvictable(1, true);
+  lru_replacer.SetEvictable(2, true);
+  lru_replacer.SetEvictable(3, true);
+  lru_replacer.SetEvictable(4, true);
+
+  // 此时4被访问过1次，3被访问过2次， 4和3的访问次数都小于k
+  // 但是3的第一次访问时间早于4, 所以被淘汰的应该是3，而不是4
+
+  
+  ASSERT_EQ(3, lru_replacer.Evict());
+}
+
 }  // namespace bustub
+=======
+}  // namespace bustub
+>>>>>>> fdfc055fec5125da2c9900c7b73cbaf2a082bb75
